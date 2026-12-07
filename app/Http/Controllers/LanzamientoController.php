@@ -15,11 +15,6 @@ enum EstadoLanzamiento: string
 
 class LanzamientoController extends Controller
 {
-    const STATUS_PENDING = 'pendiente';
-    const STATUS_TODAY = 'hoy';
-    const STATUS_RELEASED = 'lanzado';
-    const STATUS_INVALID = 'invalida';
-
 
     public function index()
     {
