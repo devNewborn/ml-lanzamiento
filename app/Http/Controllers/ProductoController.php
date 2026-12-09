@@ -3,23 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Categories;
+use App\Models\Producto;
 
 
 class ProductoController extends Controller
 {
     public function index()
     {
-        $products = config('menu');
+        $products = Producto::orderBy('nombre')->get();
         return view('menu.index', compact('products'));
     }
 
     public function listByCategory(Categories $categoria)
     {
-        $products = collect(config('menu'))->where('categoria', $categoria->value);
+        $products = Producto::where('categoria', $categoria->value)->orderBy('nombre')->get();
         return view('menu.categoria', compact('products', 'categoria'));
     }
 
-    public function show(array $producto)
+    public function show(Producto $producto)
     {
         return view('menu.producto', compact('producto'));
     }

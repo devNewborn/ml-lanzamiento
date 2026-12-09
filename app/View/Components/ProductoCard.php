@@ -2,10 +2,11 @@
 
 namespace App\View\Components;
 
+use App\Models\Producto;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
 use Illuminate\Support\Number;
+use Illuminate\View\Component;
 
 class ProductoCard extends Component
 {
@@ -13,14 +14,9 @@ class ProductoCard extends Component
      * Create a new component instance.
      */
     public function __construct(
-        public array $producto,
+        public Producto $producto,
     ) {
         //
-    }
-
-    public function formatPrice(float $price)
-    {
-        return Number::currency($price, 'MXN', locale: 'es_MX');
     }
 
     /**

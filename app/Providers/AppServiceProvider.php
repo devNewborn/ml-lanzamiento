@@ -19,11 +19,5 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
-    {
-        Route::bind('producto', function ($value) {
-            $product  = collect(config('menu'))->firstWhere('slug', $value);
-            return $product ?? abort(404);
-        });
-    }
+    public function boot(): void {}
 }
