@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
-use App\Enums\Categories;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Number;
 
-#[Fillable('slug', 'nombre', 'categoria', 'precio_centavos', 'descripcion', 'disponible')]
+#[Fillable('slug', 'nombre', 'categoria_id', 'precio_centavos', 'descripcion', 'disponible')]
 // #[Table('Productos')]
 class Producto extends Model
 {
@@ -20,17 +21,21 @@ class Producto extends Model
         });
     }
 
-    protected function casts(): array
-    {
-        return [
-            'categoria' => Categories::class,
-        ];
-    }
 
     protected function precio(): Attribute
     {
         return Attribute::make(
             get: fn() => Number::currency(($this->precio_centavos / 100), 'MXN', 'es_MX', 2),
         );
+    }
+
+    public function categoria(): BelongsTo
+    {
+        return $this->belongsTo(Categoria::class, 'categoria_id', 'id');
+    }
+
+    public function etiquetas(): BelongsToMany
+    {
+        return $this->belongsToMany(Etiqueta::class);
     }
 }

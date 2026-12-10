@@ -1,6 +1,6 @@
 <x-layout.app>
     <x-slot:title>
-        Productos de la categoría {{ $categoria->label() }}
+        Productos de la categoría {{ $categoria->label }}
         </x-slot>
         <div>
             @forelse($products as $product)

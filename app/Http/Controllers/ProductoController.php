@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\Categories;
+use App\Models\Categoria;
 use App\Models\Producto;
 
 
@@ -10,13 +10,19 @@ class ProductoController extends Controller
 {
     public function index()
     {
-        $products = Producto::orderBy('nombre')->get();
-        return view('menu.index', compact('products'));
+        $products = Producto::with(['categoria', 'etiquetas'])
+            ->orderBy('nombre')
+            ->get();
+        $categories = Categoria::select(['id', 'nombre'])->withCount('productos')->get();
+        return view('menu.index', compact('products', 'categories'));
     }
 
-    public function listByCategory(Categories $categoria)
+    public function listByCategory(Categoria $categoria)
     {
-        $products = Producto::where('categoria', $categoria->value)->orderBy('nombre')->get();
+        $products = Producto::with(['categoria', 'etiquetas'])
+            ->where('categoria_id', $categoria->id)
+            ->orderBy('nombre')
+            ->get();
         return view('menu.categoria', compact('products', 'categoria'));
     }
 
